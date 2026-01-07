@@ -1,0 +1,22 @@
+#!/bin/bash
+
+# URL from clipboard
+CYBER=$(xclip -selection clipboard -o 2>/dev/null)
+
+if [ -z "$CYBER" ]; then
+  echo "Clipboard empty or no URL found"
+  exit 1
+fi
+
+# Download folder
+FD="$HOME/Downloads/mp3songs"
+mkdir -p "$FD"
+
+# Download best audio and convert to mp3
+yt-dlp \
+  -x \
+  --audio-format mp3 \
+  --audio-quality 0 \
+  --force-overwrites \
+  -o "$FD/%(title).80s.%(ext)s" \
+  "$CYBER"

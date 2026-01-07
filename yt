@@ -1,0 +1,19 @@
+#!/bin/bash
+
+# Get URL from clipboard
+CYBER=$(xclip -selection clipboard -o 2>/dev/null | sed 's|\?.*||')
+
+if [ -z "$CYBER" ]; then
+  echo "Clipboard empty or no URL found"
+  exit 1
+fi
+
+FD="$HOME/Downloads/ytdown"
+mkdir -p "$FD"
+
+yt-dlp \
+  -f "bv*[vcodec^=vp9]+ba/bv*[vcodec^=avc1]+ba/b" \
+  --merge-output-format mp4 \
+  --force-overwrites \
+  --output "$FD/%(title).80s.%(ext)s" \
+  "$CYBER"
